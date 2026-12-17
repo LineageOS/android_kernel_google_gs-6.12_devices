@@ -269,7 +269,9 @@
 					 0
 					 0
 					 1000
-					 1000>;
+					 /* AF need 7.1ms (rounded to 8ms) before I2C stable,
+					    added the remaining here */
+					 6000>;
 
 				/* Power down sequence */
 				power-down-seqs =
@@ -746,6 +748,11 @@
 				pinctrl-1 = <&sensor_mclk4_out &sensor_mclk8_out &ldaf_irq>;
 				/* Power sequence */
 				power-seq = <&rear_camera_power_seq>;
+
+				/* Thread priority */
+				transaction-thread-priority = <99>;
+
+				i2c-lock-group-id = <0>;
 			};
 
 			/* EEPROM SMAUG for DOKKAEBI */
@@ -781,6 +788,9 @@
 					"regulator";
 				power-down-seq-delays-us =
 					<1000>;
+
+				/* Thread priority */
+				transaction-thread-priority = <99>;
 
 				i2c-lock-group-id = <1>;
 			};
@@ -818,6 +828,9 @@
 					"regulator";
 				power-down-seq-delays-us =
 					<1000>;
+
+				/* Thread priority */
+				transaction-thread-priority = <99>;
 
 				i2c-lock-group-id = <2>;
 			};
@@ -874,6 +887,9 @@
 					 1000
 					 1000
 					 0>;
+
+				/* Thread priority */
+				transaction-thread-priority = <99>;
 
 				i2c-lock-group-id = <3>;
 			};
@@ -953,7 +969,9 @@
 					<500
 					 750
 					 0
-					 0>;
+					 /* AF need 7.1ms (rounded to 8ms) before I2C stable,
+					    added the remaining here */
+					 8000>;
 
 				/* Power down sequence */
 				power-down-seqs =
@@ -1020,7 +1038,9 @@
 					 750
 					 1000
 					 500
-					 0>;
+					 /* AF need 7.1ms (rounded to 8ms) before I2C stable,
+					    added the remaining here */
+					 8000>;
 
 				/* Power down sequence */
 				power-down-seqs =
@@ -1236,6 +1256,9 @@
 				transaction-process-limit = <1>;
 				/* HIGH = 0, MEDIUM = 1, LOW = 2 */
 				i2c-device-priority = <2>;
+
+				/* Thread priority */
+				transaction-thread-priority = <99>;
 			};
 		};
 	};

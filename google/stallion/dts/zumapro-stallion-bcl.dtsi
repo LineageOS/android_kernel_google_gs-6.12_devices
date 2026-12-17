@@ -82,6 +82,9 @@
 	interrupt-parent = <&max77779_pmic_irq>;
 	interrupts = <6 IRQ_TYPE_LEVEL_LOW>;
 	non_monitored_module_ids = <HAPTICS_MITIGATION_ID>;
+
+	ifpmic_irq_drv_en;
+
 	sub_mitigation {
 		ch12 {
 			module_id = <AUDIO_MITIGATION_ID>;

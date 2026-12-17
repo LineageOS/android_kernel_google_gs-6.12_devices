@@ -16,10 +16,31 @@ EOF
   exit 1
 fi
 
-python3 download_prebuilts.py --force --build_target kernel_aarch64 --build_id 16965228
-python3 download_prebuilts.py --force --build_target kernel_aarch64_16k --build_id 16965228
+DEVICE_TARGET="//private/devices/google/${DEVICE}:${DEVICE}"
 
-exec "${WORKSPACE_DIR}/tools/bazel" run \
+BAZEL_FLAGS=()
+while (( $# > 0 )); do
+  if [[ "$1" == "--" ]]; then
+    break;
+  fi
+  BAZEL_FLAGS+=("$1")
+  shift
+done
+
+echo "=== Base Kernel Info ==="
+echo "Sources: $("${WORKSPACE_DIR}/tools/bazel" --quiet cquery \
   --config="${DEVICE}" \
-  "//private/devices/google/${DEVICE}:${DEVICE}/dist" \
-  "$@"
+  "filter(:kernel_.*_sources$, deps(${DEVICE_TARGET}/kernel_sources))" \
+  "${BAZEL_FLAGS[@]}" | tail -n 1 | cut -d ' ' -f 1
+)"
+echo "Build: $("${WORKSPACE_DIR}/tools/bazel" --quiet cquery \
+  --config="${DEVICE}" \
+  "kind(\"(_kernel_build|kernel_filegroup) rule\", deps(${DEVICE_TARGET}/kernel))" \
+  "${BAZEL_FLAGS[@]}" | tail -n 1 | cut -d ' ' -f 1
+)"
+echo "========================"
+
+"${WORKSPACE_DIR}/tools/bazel" run \
+  --config="${DEVICE}" \
+  "${DEVICE_TARGET}/dist" \
+  "${BAZEL_FLAGS[@]}" "$@"

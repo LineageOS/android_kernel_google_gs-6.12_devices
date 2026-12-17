@@ -275,7 +275,7 @@
 					 0
 					 1000
 					 0
-					 2000>;
+					 8500>;
 
 				/* Power down sequence */
 				power-down-seqs =
@@ -518,6 +518,10 @@
 					<0
 					 0
 					 0>;
+
+				/* Thread priority */
+				transaction-thread-priority = <99>;
+
 				i2c-lock-group-id = <0>;
 			};
 
@@ -554,6 +558,10 @@
 					"regulator";
 				power-down-seq-delays-us =
 					<0>;
+
+				/* Thread priority */
+				transaction-thread-priority = <99>;
+
 				i2c-lock-group-id = <1>;
 			};
 
@@ -590,6 +598,10 @@
 					"regulator";
 				power-down-seq-delays-us =
 					<1000>;
+
+				/* Thread priority */
+				transaction-thread-priority = <99>;
+
 				i2c-lock-group-id = <2>;
 			};
 
@@ -642,6 +654,7 @@
 					 0>;
 
 				/* Thread priority */
+				transaction-thread-priority = <99>;
 				periodic-io-thread-priority = <99>;
 				i2c-lock-group-id = <0>;
 			};
@@ -695,6 +708,7 @@
 					 0>;
 
 				/* Thread priority */
+				transaction-thread-priority = <99>;
 				periodic-io-thread-priority = <99>;
 				i2c-lock-group-id = <0>;
 			};

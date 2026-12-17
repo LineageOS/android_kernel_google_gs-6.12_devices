@@ -12,7 +12,7 @@ google_wlc: cps4041@30 {
 
 	google,hda-tz-wlc;
 	google,wlc_eoc_cloak;
-	google,fg-power-supply = <&google_battery>;
+	google,fg-psy = <&google_battery>;
 	google,wcin_inlim_en-gpio = <&max77779_gpio 0 GPIO_ACTIVE_HIGH>;
 
 	google,high_soc_threshold = <75>;

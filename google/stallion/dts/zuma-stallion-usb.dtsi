@@ -8,16 +8,12 @@
 #include "zuma/zuma-usb-role-sw.dtsi"
 
 &udc {
-	extcon = <&goog_usb_role_sw>;
+	usb-role-switch;
 	force_gen1;
 };
 
 &usbdrd_dwc3 {
 	maximum-speed = "super-speed";
-};
-
-&usbdrd_phy0 {
-	extcon = <&goog_usb_role_sw>;
 };
 
 &pinctrl_8 {
@@ -28,6 +24,10 @@
 		samsung,pin-con-pdn = <EXYNOS_PIN_PDN_PREV>;
 		samsung,pin-pud-pdn = <EXYNOS_PIN_PULL_NONE>;
 	};
+};
+
+&goog_usb_role_sw {
+	eusb-role-sw-dev = <&eusb2_repeater>;
 };
 
 &eusb_repeater_tune {
@@ -80,7 +80,7 @@
        #address-cells = <1>;
        #size-cells = <0>;
        status = "okay";
-       eusb-repeater@3E {
+       eusb2_repeater: eusb-repeater@3E {
 		compatible = "samsung,eusb-repeater";
 		reg = <0x3E>;
 		status = "okay";
@@ -89,6 +89,6 @@
 		pinctrl-1 = <>;
 		repeater_tune_param = <&eusb_repeater_tune>;
 		vdd33-supply = <&m_ldo19_reg>;
-		extcon = <&goog_usb_role_sw>;
+		usb-role-switch;
        };
 };
