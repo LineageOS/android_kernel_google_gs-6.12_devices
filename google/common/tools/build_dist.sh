@@ -16,6 +16,9 @@ EOF
   exit 1
 fi
 
+python3 tools/download_prebuilts --force --build_target kernel_aarch64 --build_id 17240490
+python3 tools/download_prebuilts --force --build_target kernel_aarch64_16k --build_id 17240490
+
 DEVICE_TARGET="//private/devices/google/${DEVICE}:${DEVICE}"
 
 BAZEL_FLAGS=()
